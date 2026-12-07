@@ -1,0 +1,26 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.secrets
+*.enc
+
+# Databases, logs & local artifacts
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+logs/
+data/
+reports/
+
+# Worktrees & caches
+.worktrees/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+.venv/
+dist/
+build/

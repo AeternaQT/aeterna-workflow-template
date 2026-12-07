@@ -1,0 +1,65 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "lead",
+  "instructions": [
+    "AGENTS.md",
+    "docs/project/agent-state.md",
+    "docs/project/invariant-cheatsheet.md"
+  ],
+  "permission": {
+    "edit": "ask",
+    "bash": "ask",
+    "skill": {
+      "*": "deny",
+      "task-protocol": "allow",
+      "invariants": "allow",
+      "milestone-gate": "allow",
+      "verify": "allow",
+      "handoff": "allow",
+      "security-review": "allow",
+      "diagnose": "allow",
+      "tdd-workflow": "allow",
+      "coding-standards": "allow",
+      "api-design": "allow",
+      "backend-patterns": "allow",
+      "verification-loop": "allow",
+      "understand": "allow"
+    }
+  },
+  "command": {
+    "plan": {
+      "description": "Create architectural and module implementation plans",
+      "template": "{file:.opencode/commands/plan.md}\n\n$ARGUMENTS",
+      "agent": "architect",
+      "subtask": true
+    },
+    "task": {
+      "description": "Generate self-contained harness-neutral builder task packet in .handoff/tasks/",
+      "template": "{file:.opencode/commands/task.md}\n\n$ARGUMENTS",
+      "agent": "lead",
+      "subtask": true
+    },
+    "research": {
+      "description": "Source and grade external evidence into a labelled research brief",
+      "template": "{file:.opencode/commands/research.md}\n\n$ARGUMENTS",
+      "agent": "research",
+      "subtask": true
+    },
+    "verify": {
+      "description": "Execute deterministic test suites, clean code linters, and milestone gate audits",
+      "template": "{file:.opencode/commands/verify.md}\n\n$ARGUMENTS",
+      "agent": "verifier",
+      "subtask": true
+    },
+    "handoff": {
+      "description": "Record session state, milestone progress, and risks to .handoff/latest.md",
+      "template": "{file:.opencode/commands/handoff.md}\n\n$ARGUMENTS"
+    },
+    "refactor": {
+      "description": "Create behavior-preserving refactor task packet with characterization tests",
+      "template": "{file:.opencode/commands/refactor.md}\n\n$ARGUMENTS",
+      "agent": "architect",
+      "subtask": true
+    }
+  }
+}
